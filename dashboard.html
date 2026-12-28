@@ -30,8 +30,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
     
-    <!-- Custom CSS - Google Material Design -->
-    <link rel="stylesheet" href="style-material.css">
+    <!-- Premium Design System - Graphite Volt -->
+    <link rel="stylesheet" href="style-premium.css">
     
     <!-- Flatpickr modern centered calendar overrides -->
     <style>
@@ -43,9 +43,9 @@
             width: 380px !important;
             max-width: 95vw !important;
             border-radius: 1.5rem !important;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
-            border: 1px solid #e5e7eb !important;
-            background: #fff !important;
+            box-shadow: 0 30px 70px -14px rgba(0, 0, 0, .8), 0 0 40px -20px rgba(198,242,78,.12) !important;
+            border: 1px solid rgba(255,255,255,.12) !important;
+            background: #1A1A1F !important;
             font-size: 15px !important;
             z-index: 1001 !important;
             padding: 4rem 1rem 1.5rem !important;
@@ -71,7 +71,7 @@
             gap: 0.35rem !important;
             font-size: 1.05rem !important;
             font-weight: 700 !important;
-            color: #111827 !important;
+            color: #F5F5F3 !important;
             white-space: nowrap !important;
             overflow: visible !important;
         }
@@ -87,7 +87,7 @@
         }
         .cur-month, .cur-year {
             font-weight: 700 !important;
-            color: #111827 !important;
+            color: #F5F5F3 !important;
         }
         .numInputWrapper {
             width: 4.5ch !important;
@@ -106,7 +106,7 @@
         }
         .flatpickr-prev-month,
         .flatpickr-next-month {
-            color: #6b7280 !important;
+            color: #9A9AA2 !important;
             border-radius: 9999px !important;
             width: 2.25rem !important;
             height: 2.25rem !important;
@@ -114,7 +114,7 @@
             align-items: center !important;
             justify-content: center !important;
             transition: all 0.2s ease !important;
-            background: #f3f4f6 !important;
+            background: #242429 !important;
             position: absolute !important;
             top: 50% !important;
             transform: translateY(-50%) !important;
@@ -123,8 +123,8 @@
         .flatpickr-next-month { right: 0.25rem !important; }
         .flatpickr-prev-month:hover,
         .flatpickr-next-month:hover {
-            background: #e5e7eb !important;
-            color: #111827 !important;
+            background: #2E2E36 !important;
+            color: #C6F24E !important;
         }
         .flatpickr-prev-month svg,
         .flatpickr-next-month svg {
@@ -135,7 +135,7 @@
         .flatpickr-weekday {
             font-size: 0.75rem !important;
             font-weight: 600 !important;
-            color: #9ca3af !important;
+            color: #6E6E76 !important;
             text-transform: none !important;
         }
         .flatpickr-day {
@@ -145,7 +145,7 @@
             border-radius: 9999px !important;
             margin: 1px !important;
             font-size: 14px !important;
-            color: #111827 !important;
+            color: #DDDDE2 !important;
             font-weight: 500 !important;
         }
         .flatpickr-day.prevMonthDay,
@@ -159,33 +159,32 @@
         .flatpickr-day.selected.inRange,
         .flatpickr-day.startRange.inRange,
         .flatpickr-day.endRange.inRange {
-            background: #10b981 !important;
-            border-color: #10b981 !important;
-            color: #fff !important;
-            box-shadow: 0 4px 10px -2px rgba(16, 185, 129, 0.4) !important;
+            background: #C6F24E !important;
+            border-color: #C6F24E !important;
+            color: #0E0E10 !important;
+            box-shadow: 0 4px 14px -2px rgba(198, 242, 78, .45) !important;
         }
         .flatpickr-day.today {
-            border: 1px solid #10b981 !important;
-            color: #10b981 !important;
+            border: 1px solid #C6F24E !important;
+            color: #C6F24E !important;
         }
         .flatpickr-day.today.selected,
         .flatpickr-day.today.startRange,
         .flatpickr-day.today.endRange {
-            color: #fff !important;
-            background: #047857 !important;
-            border-color: #047857 !important;
+            color: #0E0E10 !important;
+            background: #9ED42E !important;
+            border-color: #9ED42E !important;
             font-weight: 700 !important;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.3) !important;
         }
         .flatpickr-day:hover {
-            background: #ecfdf5 !important;
-            color: #10b981 !important;
+            background: rgba(198,242,78,.12) !important;
+            color: #C6F24E !important;
             border-color: transparent !important;
         }
         .flatpickr-day.flatpickr-disabled,
         .flatpickr-day.disabled,
         .flatpickr-day.notAllowed {
-            color: #d1d5db !important;
+            color: #4A4A52 !important;
             background: transparent !important;
         }
         .fp-close-btn {
@@ -196,8 +195,8 @@
             height: 2.25rem;
             border: none;
             border-radius: 9999px;
-            background: #f3f4f6;
-            color: #6b7280;
+            background: #242429;
+            color: #9A9AA2;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -209,8 +208,8 @@
             font-size: 0.85rem;
         }
         .fp-close-btn:hover {
-            background: #e5e7eb;
-            color: #111827;
+            background: #2E2E36;
+            color: #F5F5F3;
         }
         .fp-calendar-title {
             position: absolute;
@@ -219,7 +218,7 @@
             transform: translateX(-50%);
             font-size: 1.1rem;
             font-weight: 700;
-            color: #111827;
+            color: #F5F5F3;
             line-height: 2.25rem;
             z-index: 2;
             pointer-events: none;
@@ -231,17 +230,17 @@
             justify-content: space-between;
             gap: 0.75rem;
             padding: 0.75rem 1rem 0;
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid rgba(255,255,255,.09);
             margin-top: 0.5rem;
         }
         .fp-selected-day {
             font-size: 0.85rem;
             font-weight: 500;
-            color: #374151;
+            color: #B5B5BD;
         }
         .fp-confirm {
-            background: #10b981;
-            color: #fff;
+            background: #C6F24E;
+            color: #0E0E10;
             border: none;
             border-radius: 0.5rem;
             padding: 0.5rem 0.75rem;
@@ -253,7 +252,7 @@
         .fp-confirm:disabled {
             opacity: 0.5;
             cursor: not-allowed;
-            background: #9ca3af;
+            background: #3A3A42;
         }
         #mobileMenuIcon {
             display: flex !important;
@@ -272,7 +271,7 @@
         }
     </style>
 </head>
-<body>
+<body class="lw-dash">
     
     <!-- Dashboard -->
     <div id="dashboard" class="min-h-screen">
@@ -355,7 +354,7 @@
                         </a>
                         <a href="#" id="studioPageBtn" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300">
                             <i class="fas fa-star w-5 mr-3"></i>
-                            Lux Studio
+                            Ned Studio
                         </a>
                     </nav>
                     
@@ -447,7 +446,7 @@
                 </header>
                 
                 <!-- Page Content -->
-                <div id="pageContent" class="p-6">
+                <div id="pageContent" class="p-3 md:p-6">
                     <!-- Home Section -->
                     <div id="homeSection">
                         <!-- Summary cards will be loaded here -->

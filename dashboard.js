@@ -2,7 +2,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut, updateProfile, updatePassword, EmailAuthProvider, reauthenticateWithCredential, sendPasswordResetEmail, deleteUser, GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
-import luxStudioLogo from "./görsel/luxstudio_logo.png";
+import nedStudioLogo from "./görsel/nedstudio-logo.png";
 import luxWageLogo from "./görsel/luxwagelogo.png";
 import flatpickr from "flatpickr";
 import "flatpickr/dist/flatpickr.min.css";
@@ -1002,7 +1002,7 @@ class LuxWage {
                 this.renderPastEmployeesPage();
                 break;
             case 'studio':
-                if (pageTitle) pageTitle.innerHTML = '<i class="fas fa-star mr-2 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-xs text-blue-600 md:h-8 md:w-8 md:text-sm"></i>Lux Studio';
+                if (pageTitle) pageTitle.innerHTML = '<i class="fas fa-star mr-2 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-xs text-blue-600 md:h-8 md:w-8 md:text-sm"></i>Ned Studio';
                 if (studioSection) studioSection.style.display = 'block';
                 this.renderStudioPage();
                 break;
@@ -1024,10 +1024,10 @@ class LuxWage {
 
         studioSection.innerHTML = `
             <style>
-                @keyframes luxStudioTwinkle { 0%,100% { opacity:.18; transform:scale(.7); } 50% { opacity:.85; transform:scale(1.25); } }
-                .lux-studio-page { position:relative; isolation:isolate; overflow:hidden; min-height:100vh; background:radial-gradient(circle at 50% 37%, #302967 0%, #201c4c 42%, #101633 100%); }
-                .lux-studio-page::before { content:''; position:absolute; inset:0; z-index:0; background:radial-gradient(circle at 15% 80%, rgba(59,130,246,.13), transparent 28%), radial-gradient(circle at 88% 20%, rgba(147,197,253,.08), transparent 25%); }
-                .lux-studio-star { position:absolute; z-index:1; display:block; border-radius:999px; background:#fff; box-shadow:0 0 5px rgba(219,234,254,.65); animation:luxStudioTwinkle ease-in-out infinite; pointer-events:none; }
+                @keyframes luxStudioTwinkle { 0%,100% { opacity:.15; transform:scale(.7); } 50% { opacity:.8; transform:scale(1.25); } }
+                .lux-studio-page { position:relative; isolation:isolate; overflow:hidden; min-height:100vh; background:radial-gradient(circle at 50% 37%, #17171C 0%, #111114 42%, #0B0B0D 100%); }
+                .lux-studio-page::before { content:''; position:absolute; inset:0; z-index:0; background:radial-gradient(circle at 15% 80%, rgba(198,242,78,.09), transparent 28%), radial-gradient(circle at 88% 20%, rgba(198,242,78,.06), transparent 25%); }
+                .lux-studio-star { position:absolute; z-index:1; display:block; border-radius:999px; background:#E4F5C0; box-shadow:0 0 5px rgba(198,242,78,.5); animation:luxStudioTwinkle ease-in-out infinite; pointer-events:none; }
                 .lux-studio-page > :not(.lux-studio-star):not(.lux-studio-back-button) { position:relative; z-index:2; }
                 .lux-studio-back-button { position:fixed; left:0.5rem; top:0.5rem; z-index:60; }
             </style>
@@ -1035,30 +1035,30 @@ class LuxWage {
                 ${stars}
                 <button type="button" onclick="showPage('home')" class="lux-studio-back-button inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-white/25"><i class="fas fa-arrow-left text-[10px]"></i> Geri</button>
                 <div class="w-full max-w-3xl text-center">
-                    <h2 class="text-4xl font-black tracking-tight md:text-5xl">Lux<span class="text-black">Studio</span></h2>
-                    <p class="mt-2 text-sm text-blue-100/75">İki marka, bir vizyon</p>
+                    <h2 class="text-4xl font-black tracking-tight md:text-5xl">Ned<span class="text-[#C6F24E]">Studio</span></h2>
+                    <p class="mt-2 text-sm text-gray-400">İki marka, bir vizyon</p>
 
                     <div class="mt-9 grid gap-5 text-center sm:grid-cols-2 sm:gap-7">
-                        <article class="rounded-2xl border border-white/15 bg-white/[0.08] p-7 shadow-xl backdrop-blur-sm md:p-8">
-                            <div class="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-md">
+                        <article class="rounded-2xl border border-white/10 bg-white/[0.05] p-7 shadow-xl backdrop-blur-sm md:p-8">
+                            <div class="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-[#0E0E10] shadow-md">
                                 <img src="${luxWageLogo}" alt="LuxWage" class="h-full w-full object-contain">
                             </div>
-                            <h3 class="mt-5 text-3xl font-black">Lux<span class="text-blue-200">Wage</span></h3>
-                            <p class="mt-3 min-h-12 text-sm leading-6 text-blue-100/75">Maaş, ödeme ve çalışan takibini tek yerde yönetin.</p>
-                            <span class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-slate-700"><i class="fas fa-check-circle"></i> Takip sistemi</span>
+                            <h3 class="mt-5 text-3xl font-black">Lux<span class="text-[#C6F24E]">Wage</span></h3>
+                            <p class="mt-3 min-h-12 text-sm leading-6 text-gray-400">Maaş, ödeme ve çalışan takibini tek yerde yönetin.</p>
+                            <span class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#C6F24E] px-5 py-2 text-xs font-bold text-[#0E0E10]"><i class="fas fa-check-circle"></i> Takip sistemi</span>
                         </article>
 
-                        <article class="rounded-2xl border border-white/15 bg-white/[0.08] p-7 shadow-xl backdrop-blur-sm md:p-8">
-                            <div class="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-md">
-                                <img src="${luxStudioLogo}" alt="LUX INC Teknoloji Şirketi" class="h-full w-full object-contain">
+                        <article class="rounded-2xl border border-white/10 bg-white/[0.05] p-7 shadow-xl backdrop-blur-sm md:p-8">
+                            <div class="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-black shadow-md">
+                                <img src="${nedStudioLogo}" alt="Ned Studio" class="h-full w-full object-contain">
                             </div>
-                            <h3 class="mt-5 inline-flex items-center text-3xl font-black">LUX<span class="mx-2 h-7 w-1 rounded-full bg-white/70"></span><span class="text-black">INC</span></h3>
-                            <p class="mt-3 min-h-12 text-sm leading-6 text-blue-100/75">Ana markamız. Dijital stüdyo çözümleri için<br><span class="mt-1 inline-flex items-center font-semibold text-white">LUX<span class="mx-1.5 inline-block h-4 w-0.5 bg-white/70"></span>INC</span></p>
-                            <a href="https://www.instagram.com/lux.studio.inc/" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-blue-50"><i class="fab fa-instagram"></i> Instagram'dan takip edin</a>
+                            <h3 class="mt-5 text-3xl font-black">Ned<span class="text-[#C6F24E]">Studio</span></h3>
+                            <p class="mt-3 min-h-12 text-sm leading-6 text-gray-400">Ana markamız. Dijital stüdyo çözümleri için<br><span class="mt-1 inline-flex items-center font-semibold text-white">NED STUDIO</span></p>
+                            <a href="https://www.instagram.com/lux.studio.inc/" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"><i class="fab fa-instagram"></i> Instagram'dan takip edin</a>
                         </article>
                     </div>
 
-                    <div class="mt-8 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-5 py-2 text-xs text-blue-100/80 backdrop-blur-sm"><i class="fas fa-handshake text-blue-200"></i> LuxWage × LUX INC — Ortak çalışma</div>
+                    <div class="mt-8 inline-flex items-center gap-1.5 rounded-full border border-[#C6F24E]/25 bg-[#C6F24E]/[0.08] px-5 py-2 text-xs text-[#D8F29A] backdrop-blur-sm"><i class="fas fa-handshake text-[#C6F24E]"></i> LuxWage × NED STUDIO — Ortak çalışma</div>
                 </div>
             </section>
         `;
@@ -1112,116 +1112,107 @@ class LuxWage {
         window.monthlyPaymentsAmount = monthlyPayments;
         window.yearlyPaymentsAmount = yearlyPayments;
         
+        // Bento grid için ek veriler
+        const homeToday = new Date();
+        const homeHour = homeToday.getHours();
+        let todayAccrual = 0;
+        let totalWorkDaysAll = 0;
+        let totalPaidAll = 0;
+        activeEmployees.forEach(emp => {
+            const logs = emp.startDate ? this.calculateDailyLogs(emp) : [];
+            totalWorkDaysAll += logs.reduce((sum, log) => {
+                if (log.isClosedDay) return sum;
+                return sum + (log.isAbsent ? (log.absenceType === 'half' ? 0.5 : 0) : 1);
+            }, 0);
+            if (emp.paymentHistory) {
+                totalPaidAll += emp.paymentHistory.reduce((s, p) => s + Math.abs(Number(p.amount) || 0), 0);
+            }
+            if (emp.isStopped) return;
+            if (emp.salaryType === 'monthly') {
+                const pd = this.getMonthlyPaymentDate(homeToday.getFullYear(), homeToday.getMonth(), emp);
+                if (homeToday.getTime() === pd.getTime()) todayAccrual += emp.salaryAmount || 0;
+            } else {
+                if (this.isClosedDay(homeToday, emp)) return;
+                const abs = getAbsenceForDate(emp, toLocalDateStr(homeToday));
+                const rate = this.calculateDailyWage(emp) || 0;
+                todayAccrual += abs ? (abs.type === 'half' ? rate / 2 : 0) : rate;
+            }
+        });
+        const paidRatio = (totalPaidAll + totalDebt) > 0 ? Math.round((totalPaidAll / (totalPaidAll + totalDebt)) * 100) : 0;
+        const debtParts = totalDebt.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).split(',');
+        const accrualStr = todayAccrual.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const todayLabel = homeHour >= 18 ? 'EKLENDİ' : 'BEKLENİYOR';
+        const todayDateStr = homeToday.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' });
+
+        const homeFeatures = [
+            { icon: 'fa-clock', title: 'Otomatik Hesaplama', desc: 'Günlük kazançlar saat 18:00\'den sonra otomatik olarak borçlara eklenir. 08:00 - 18:00 arası "Bekleniyor" olarak işaretlenir.' },
+            { icon: 'fa-calendar-check', title: 'Kapalı Günler', desc: 'Belirlediğiniz tatil günlerinde borç artışı otomatik durdurulur, maaş hesaplanmaz.' },
+            { icon: 'fa-history', title: 'Detaylı Geçmiş', desc: 'Tüm ödeme, avans ve devamsızlık kayıtları çalışan kartlarından takip edilir.' },
+            { icon: 'fa-mobile-alt', title: 'Mobil Uyumlu', desc: 'Telefon ve tabletlerde rahatlıkla kullanılır; tüm sayfalar mobil uyumludur.' },
+        ];
+        const homeFeatureCards = homeFeatures.map(f => `
+            <div class="lw-tile p-4">
+                <span class="lw-corner"><i class="fas ${f.icon}"></i></span>
+                <div class="lw-av lw-av-sm"><i class="fas ${f.icon}"></i></div>
+                <h3 class="mt-3 text-sm font-bold text-gray-800 leading-tight pr-6">${f.title}</h3>
+                <p class="lw-sub2 leading-relaxed hidden md:block mt-1.5">${f.desc}</p>
+            </div>
+        `).join('');
+
         homeSection.innerHTML = `
-            <div class="grid grid-cols-4 md:grid-cols-3 gap-2 md:gap-6 mb-8">
-                <div class="col-span-1 md:col-span-1 bg-white rounded-xl shadow-lg p-2 md:p-6 border-l-2 md:border-l-4 border-emerald-500">
-                    <div class="flex flex-col items-center justify-center gap-1 text-center">
-                        <div class="bg-emerald-100 p-1.5 md:p-3 rounded-full shrink-0">
-                            <i class="fas fa-users text-emerald-500 text-sm md:text-2xl"></i>
-                        </div>
-                        <p class="text-[10px] md:text-sm text-gray-500 truncate">Çalışan</p>
-                        <p class="text-lg md:text-3xl font-bold text-gray-800">${totalEmployees}</p>
-                    </div>
+            <div class="grid grid-cols-4 grid-rows-2 gap-3 md:gap-4 mb-5">
+                <div class="lw-tile lw-tile-hero col-span-4 sm:col-span-2 row-span-1 sm:row-span-2 p-4 md:p-5">
+                    <span class="lw-corner">GÜNCEL</span>
+                    <p class="lw-eyebrow">Toplam Borç</p>
+                    <p class="lw-big text-3xl md:text-4xl mt-2">${debtParts[0]}<em>,${debtParts[1]} TL</em></p>
+                    <div class="lw-barline mt-4"><i style="width:${paidRatio}%"></i></div>
+                    <p class="lw-sub2 mt-2">%${paidRatio} ödendi · ${activeEmployees.length} çalışan üzerinden</p>
                 </div>
-                
-                <div class="col-span-3 md:col-span-1 bg-white rounded-xl shadow-lg p-2 md:p-6 border-l-2 md:border-l-4 border-red-500">
-                    <div class="flex items-center justify-between gap-1">
-                        <div class="min-w-0">
-                            <p class="text-[10px] md:text-sm text-gray-500 truncate">Toplam Borç</p>
-                            <p class="text-lg md:text-3xl font-bold text-gray-800 truncate">${totalDebt.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL</p>
-                        </div>
-                        <div class="bg-red-100 p-1.5 md:p-3 rounded-full shrink-0">
-                            <i class="fas fa-money-bill-wave text-red-500 text-sm md:text-2xl"></i>
-                        </div>
+
+                <div class="lw-tile col-span-2 sm:col-span-1 p-3.5 md:p-4">
+                    <div class="lw-period-toggle flex items-center bg-gray-100 rounded-md p-0.5 w-max">
+                        <button type="button" id="paymentMonthlyBtn" onclick="setPaymentPeriodView('monthly')" class="px-2 py-0.5 text-[9px] rounded bg-blue-600 text-white font-semibold transition-all">Aylık</button>
+                        <button type="button" id="paymentYearlyBtn" onclick="setPaymentPeriodView('yearly')" class="px-2 py-0.5 text-[9px] rounded text-gray-600 hover:text-gray-800 transition-all font-medium">Yıllık</button>
                     </div>
+                    <p class="lw-eyebrow" id="paymentPeriodTitle">Aylık Ödeme</p>
+                    <p class="lw-big text-xl md:text-2xl mt-1.5" id="paymentPeriodValue">${monthlyPayments.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL</p>
+                    <p class="lw-sub2 mt-1" id="paymentPeriodLabel">Bu ay</p>
                 </div>
-                
-                <div class="col-span-4 md:col-span-1 bg-white rounded-xl shadow-lg p-2 md:p-6 border-l-2 md:border-l-4 border-blue-500">
-                    <div class="flex items-center justify-between gap-2 mb-1 md:mb-3">
-                        <p id="paymentPeriodTitle" class="text-[10px] md:text-sm text-gray-500 truncate font-medium">Aylık Toplam Ödeme</p>
-                        <div class="flex items-center bg-gray-100 rounded-lg p-0.5 shrink-0">
-                            <button type="button" id="paymentMonthlyBtn" onclick="setPaymentPeriodView('monthly')" class="px-2 md:px-3 py-0.5 md:py-1 text-[10px] md:text-xs rounded-md bg-blue-600 text-white font-semibold shadow-sm transition-all">
-                                Aylık
-                            </button>
-                            <button type="button" id="paymentYearlyBtn" onclick="setPaymentPeriodView('yearly')" class="px-2 md:px-3 py-0.5 md:py-1 text-[10px] md:text-xs rounded-md text-gray-600 hover:text-gray-800 hover:bg-gray-200 transition-all font-medium">
-                                Yıllık
-                            </button>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="min-w-0">
-                            <p id="paymentPeriodValue" class="text-lg md:text-3xl font-bold text-gray-800 truncate">${monthlyPayments.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL</p>
-                            <p class="text-[10px] md:text-xs text-gray-400 mt-1 truncate" id="paymentPeriodLabel">Bu ay</p>
-                        </div>
-                        <div class="bg-blue-100 p-1.5 md:p-3 rounded-full shrink-0">
-                            <i class="fas fa-chart-line text-blue-500 text-sm md:text-2xl"></i>
-                        </div>
-                    </div>
+
+                <div class="lw-tile col-span-2 sm:col-span-1 p-3.5 md:p-4">
+                    <span class="lw-corner">AKTİF</span>
+                    <p class="lw-eyebrow">Çalışan</p>
+                    <p class="lw-big text-xl md:text-2xl mt-1.5">${totalEmployees}</p>
+                    <p class="lw-sub2 mt-1">kayıt</p>
+                </div>
+
+                <div class="lw-tile col-span-2 sm:col-span-1 p-3.5 md:p-4">
+                    <span class="lw-corner">TOPLAM</span>
+                    <p class="lw-eyebrow">İş Günü</p>
+                    <p class="lw-big text-xl md:text-2xl mt-1.5">${totalWorkDaysAll.toLocaleString('tr-TR')}</p>
+                    <p class="lw-sub2 mt-1">tüm çalışanlar</p>
+                </div>
+
+                <div class="lw-tile col-span-2 sm:col-span-1 p-3.5 md:p-4">
+                    <span class="lw-corner">${todayLabel}</span>
+                    <p class="lw-eyebrow">Bugün · ${todayDateStr}</p>
+                    <p class="lw-big text-xl md:text-2xl mt-1.5" style="color:var(--lw-volt)">+${accrualStr} TL</p>
+                    <p class="lw-sub2 mt-1">günlük hak ediş</p>
                 </div>
             </div>
-            
-            <div class="bg-white rounded-xl shadow-lg p-3 md:p-6">
-                <h2 class="mb-2 text-base font-bold text-gray-800 md:mb-4 md:text-xl">
-                    <i class="fas fa-bell text-blue-500 mr-1 md:mr-2"></i>
-                    Son İşlemler ve Bildirimler
-                </h2>
+
+            <div class="lw-tile p-4 md:p-5">
+                <div class="flex items-center justify-between mb-1 md:mb-3">
+                    <p class="lw-eyebrow flex items-center gap-2"><i class="fas fa-bell" style="color:var(--lw-volt)"></i>Son İşlemler ve Bildirimler</p>
+                    <span class="lw-sub2">Son 7 gün</span>
+                </div>
                 <div id="recentActivityList" class="max-h-56 overflow-y-auto pr-1 md:max-h-80">
                     <!-- Activities will be loaded here -->
                 </div>
             </div>
-            
-            <div class="mt-6 grid grid-cols-2 gap-3 md:gap-6">
-                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl md:rounded-xl shadow-md md:shadow-lg p-4 md:p-6 text-white">
-                    <div class="flex items-center gap-2.5 md:mb-4 mb-2">
-                        <div class="bg-white/20 p-2 md:p-3 rounded-lg shrink-0">
-                            <i class="fas fa-clock text-base md:text-2xl"></i>
-                        </div>
-                        <h3 class="text-sm md:text-lg font-bold leading-tight">Otomatik Hesaplama</h3>
-                    </div>
-                    <p class="text-blue-100 text-xs leading-relaxed hidden md:block mt-2">
-                        Çalışanlarınızın günlük kazançları saat 18:00'den sonra otomatik olarak borçlarına eklenir. 
-                        08:00 - 18:00 arası kazançlar "Bekleniyor" olarak işaretlenir.
-                    </p>
-                </div>
-                
-                <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl md:rounded-xl shadow-md md:shadow-lg p-4 md:p-6 text-white">
-                    <div class="flex items-center gap-2.5 md:mb-4 mb-2">
-                        <div class="bg-white/20 p-2 md:p-3 rounded-lg shrink-0">
-                            <i class="fas fa-calendar-check text-base md:text-2xl"></i>
-                        </div>
-                        <h3 class="text-sm md:text-lg font-bold leading-tight">Kapalı Günler</h3>
-                    </div>
-                    <p class="text-emerald-100 text-xs leading-relaxed hidden md:block mt-2">
-                        Belirlediğiniz tatil günlerinde borç artışı otomatik olarak durdurulur. 
-                        Kapalı günlerde sistem çalışanlarınızın maaşını hesaplamaz.
-                    </p>
-                </div>
-                
-                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl md:rounded-xl shadow-md md:shadow-lg p-4 md:p-6 text-white">
-                    <div class="flex items-center gap-2.5 md:mb-4 mb-2">
-                        <div class="bg-white/20 p-2 md:p-3 rounded-lg shrink-0">
-                            <i class="fas fa-history text-base md:text-2xl"></i>
-                        </div>
-                        <h3 class="text-sm md:text-lg font-bold leading-tight">Detaylı Geçmiş</h3>
-                    </div>
-                    <p class="text-purple-100 text-xs leading-relaxed hidden md:block mt-2">
-                        Tüm ödeme, avans ve devamsızlık kayıtlarını çalışan kartlarından takip edebilirsiniz. 
-                        Geçmiş çalışanlar ayrı bir bölümde saklanır.
-                    </p>
-                </div>
-                
-                <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl md:rounded-xl shadow-md md:shadow-lg p-4 md:p-6 text-white">
-                    <div class="flex items-center gap-2.5 md:mb-4 mb-2">
-                        <div class="bg-white/20 p-2 md:p-3 rounded-lg shrink-0">
-                            <i class="fas fa-mobile-alt text-base md:text-2xl"></i>
-                        </div>
-                        <h3 class="text-sm md:text-lg font-bold leading-tight">Mobil Uyumlu</h3>
-                    </div>
-                    <p class="text-orange-100 text-xs leading-relaxed hidden md:block mt-2">
-                        LuxWage telefon ve tabletlerde rahatlıkla kullanılabilir. 
-                        Tüm sayfalar ve dashboard mobil ekranlara uyumlu tasarlanmıştır.
-                    </p>
-                </div>
+
+            <div class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+                ${homeFeatureCards}
             </div>
         `;
         
@@ -1313,141 +1304,41 @@ class LuxWage {
         
         // Aktiviteleri render et
         const activityRenderLimit = (navigator.hardwareConcurrency || 8) <= 4 ? 15 : 50;
+        const activityTypeConfig = {
+            new_employee: { icon: 'fa-user', iconBg: 'bg-blue-100', iconColor: 'text-blue-500', text: a => `${a.employeeName} - ${a.message}` },
+            payment: { icon: 'fa-money-bill-wave', iconBg: 'bg-green-100', iconColor: 'text-green-500', text: a => `${a.employeeName} isimli çalışana ${a.amount.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL ödeme yapıldı` },
+            absence: { icon: 'fa-calendar-times', iconBg: 'bg-red-100', iconColor: 'text-red-500', text: a => {
+                const absenceTypeLabel = a.absenceType === 'half' ? 'Yarım gün devamsızlık' : 'Devamsızlık';
+                const displayAmount = (a.displayAmount || a.deduction || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                const amountText = a.absenceType === 'half'
+                    ? (a.deduction > 0 ? `+${displayAmount} TL eklendi` : `${displayAmount} TL eklenecek`)
+                    : `${displayAmount} TL kesinti`;
+                return `${a.employeeName} isimli çalışana ${absenceTypeLabel} kaydı (${amountText})`;
+            } },
+            warning: { icon: 'fa-exclamation-triangle', iconBg: 'bg-yellow-100', iconColor: 'text-yellow-500', text: a => `${a.employeeName} - ${a.message}` },
+            work_stopped: { icon: 'fa-pause-circle', iconBg: 'bg-yellow-100', iconColor: 'text-yellow-500', text: a => `${a.employeeName} - ${a.message}` },
+            work_resumed: { icon: 'fa-play-circle', iconBg: 'bg-green-100', iconColor: 'text-green-500', text: a => `${a.employeeName} - ${a.message}` },
+            terminated: { icon: 'fa-door-open', iconBg: 'bg-orange-100', iconColor: 'text-orange-500', text: a => `${a.employeeName} - ${a.message}` },
+            debt_warning: { icon: 'fa-exclamation-circle', iconBg: 'bg-red-100', iconColor: 'text-red-500', text: a => `${a.employeeName} - ${a.message}` },
+        };
         const activitiesHTML = recentActivities.slice(0, activityRenderLimit).map(activity => {
+            const cfg = activityTypeConfig[activity.type] || activityTypeConfig.warning;
             const timeAgo = this.getTimeAgo(activity.timestamp);
             const dateStr = new Date(activity.timestamp).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-            
-            if (activity.type === 'new_employee') {
-                return `
-                    <div class="flex items-center p-2 md:p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
-                        <div class="bg-blue-100 p-2 md:p-3 rounded-full mr-2 md:mr-4">
-                            <i class="fas fa-user text-blue-500"></i>
-                        </div>
-                        <div class="flex-1">
-                            <p class="font-medium text-gray-800 text-sm md:text-base">${activity.employeeName} - ${activity.message}</p>
-                            <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
-                        </div>
-                        <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1 md:p-2" data-timestamp="${activity.timestamp}">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
+            return `
+                <div class="flex items-center gap-2 md:gap-3 p-2.5 md:p-3.5 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors rounded-lg">
+                    <div class="${cfg.iconBg} p-2 md:p-2.5 rounded-xl shrink-0">
+                        <i class="fas ${cfg.icon} ${cfg.iconColor} text-xs md:text-sm"></i>
                     </div>
-                `;
-            } else if (activity.type === 'payment') {
-                return `
-                    <div class="flex items-center p-2 md:p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
-                        <div class="bg-green-100 p-2 md:p-3 rounded-full mr-2 md:mr-4">
-                            <i class="fas fa-money-bill-wave text-green-500"></i>
-                        </div>
-                        <div class="flex-1">
-                            <p class="font-medium text-gray-800 text-sm md:text-base">${activity.employeeName} isimli çalışana ${activity.amount.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL ödeme yapıldı</p>
-                            <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
-                        </div>
-                        <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1 md:p-2" data-timestamp="${activity.timestamp}">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-gray-800 text-sm md:text-base truncate">${cfg.text(activity)}</p>
+                        <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
                     </div>
-                `;
-            } else if (activity.type === 'absence') {
-                const absenceTypeLabel = activity.absenceType === 'half' ? 'Yarım gün devamsızlık' : 'Devamsızlık';
-                const displayAmount = (activity.displayAmount || activity.deduction || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                let amountText;
-                if (activity.absenceType === 'half' && activity.deduction > 0) {
-                    amountText = `+${displayAmount} TL eklendi`;
-                } else if (activity.absenceType === 'half') {
-                    amountText = `${displayAmount} TL eklenecek`;
-                } else {
-                    amountText = `${displayAmount} TL kesinti`;
-                }
-                return `
-                    <div class="flex items-center p-2 md:p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
-                        <div class="bg-red-100 p-2 md:p-3 rounded-full mr-2 md:mr-4">
-                            <i class="fas fa-calendar-times text-red-500"></i>
-                        </div>
-                        <div class="flex-1">
-                            <p class="font-medium text-gray-800 text-sm md:text-base">${activity.employeeName} isimli çalışana ${absenceTypeLabel} kaydı (${amountText})</p>
-                            <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
-                        </div>
-                        <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1 md:p-2" data-timestamp="${activity.timestamp}">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
-                    </div>
-                `;
-            } else if (activity.type === 'warning') {
-                return `
-                    <div class="flex items-center p-2 md:p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
-                        <div class="bg-yellow-100 p-2 md:p-3 rounded-full mr-2 md:mr-4">
-                            <i class="fas fa-exclamation-triangle text-yellow-500"></i>
-                        </div>
-                        <div class="flex-1">
-                            <p class="font-medium text-gray-800 text-sm md:text-base">${activity.employeeName} - ${activity.message}</p>
-                            <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
-                        </div>
-                        <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1 md:p-2" data-timestamp="${activity.timestamp}">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
-                    </div>
-                `;
-            } else if (activity.type === 'work_stopped') {
-                return `
-                    <div class="flex items-center p-2 md:p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
-                        <div class="bg-yellow-100 p-2 md:p-3 rounded-full mr-2 md:mr-4">
-                            <i class="fas fa-pause-circle text-yellow-500"></i>
-                        </div>
-                        <div class="flex-1">
-                            <p class="font-medium text-gray-800 text-sm md:text-base">${activity.employeeName} - ${activity.message}</p>
-                            <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
-                        </div>
-                        <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1 md:p-2" data-timestamp="${activity.timestamp}">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
-                    </div>
-                `;
-            } else if (activity.type === 'work_resumed') {
-                return `
-                    <div class="flex items-center p-2 md:p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
-                        <div class="bg-green-100 p-2 md:p-3 rounded-full mr-2 md:mr-4">
-                            <i class="fas fa-play-circle text-green-500"></i>
-                        </div>
-                        <div class="flex-1">
-                            <p class="font-medium text-gray-800 text-sm md:text-base">${activity.employeeName} - ${activity.message}</p>
-                            <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
-                        </div>
-                        <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1 md:p-2" data-timestamp="${activity.timestamp}">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
-                    </div>
-                `;
-            } else if (activity.type === 'terminated') {
-                return `
-                    <div class="flex items-center p-2 md:p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
-                        <div class="bg-orange-100 p-2 md:p-3 rounded-full mr-2 md:mr-4">
-                            <i class="fas fa-door-open text-orange-500"></i>
-                        </div>
-                        <div class="flex-1">
-                            <p class="font-medium text-gray-800 text-sm md:text-base">${activity.employeeName} - ${activity.message}</p>
-                            <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
-                        </div>
-                        <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1 md:p-2" data-timestamp="${activity.timestamp}">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
-                    </div>
-                `;
-            } else if (activity.type === 'debt_warning') {
-                return `
-                    <div class="flex items-center p-2 md:p-4 border-b border-gray-100 last:border-0 hover:bg-gray-50 transition-colors">
-                        <div class="bg-red-100 p-2 md:p-3 rounded-full mr-2 md:mr-4">
-                            <i class="fas fa-exclamation-circle text-red-500"></i>
-                        </div>
-                        <div class="flex-1">
-                            <p class="font-medium text-gray-800 text-sm md:text-base">${activity.employeeName} - ${activity.message}</p>
-                            <p class="text-xs md:text-sm text-gray-500">${timeAgo} - ${dateStr}</p>
-                        </div>
-                        <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1 md:p-2" data-timestamp="${activity.timestamp}">
-                            <i class="fas fa-trash-alt"></i>
-                        </button>
-                    </div>
-                `;
-            }
+                    <button class="delete-activity-btn text-gray-400 hover:text-red-500 transition-colors p-1.5 md:p-2 shrink-0" data-timestamp="${activity.timestamp}">
+                        <i class="fas fa-trash-alt text-sm"></i>
+                    </button>
+                </div>
+            `;
         }).join('');
         
         recentActivityList.innerHTML = activitiesHTML;
@@ -1624,16 +1515,16 @@ class LuxWage {
         
         if (activeEmployees.length === 0) {
             employeesSection.innerHTML = `
-                <div class="bg-white rounded-xl shadow-lg p-8 text-center">
-                    <i class="fas fa-users text-gray-300 text-6xl mb-4"></i>
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">Henüz çalışan yok</h3>
-                    <p class="text-gray-500 mb-4">İlk çalışanınızı eklemek için butona tıklayın</p>
-                    <div class="flex gap-3 justify-center flex-wrap">
-                        <button id="addEmployeeBtn" class="bg-emerald-500 text-white px-3 py-1.5 md:px-6 md:py-3 rounded-lg hover:bg-emerald-600 transition-colors text-xs md:text-base">
-                            <i class="fas fa-user-plus mr-2"></i>
-                            Yeni İşçi Ekle
-                        </button>
+                <div class="lw-tile p-8 md:p-12 text-center">
+                    <div class="lw-av inline-flex mb-4" style="width:64px;height:64px;font-size:26px;border-radius:20px">
+                        <i class="fas fa-users"></i>
                     </div>
+                    <h3 class="lw-big text-xl mb-2">Henüz çalışan yok</h3>
+                    <p class="lw-sub2 mb-5" style="font-size:13px">İlk çalışanınızı ekleyerek bordro takibine başlayın</p>
+                    <button id="addEmployeeBtn" class="bg-emerald-500 text-white px-6 py-3 rounded-xl hover:bg-emerald-600 transition-colors font-semibold text-sm md:text-base">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Yeni İşçi Ekle
+                    </button>
                 </div>
             `;
             return;
@@ -1746,141 +1637,78 @@ class LuxWage {
                 iconClass = "fa-coins";
             }
             
+            const actionsDropdownHTML = `
+                <div class="actionsDropdown hidden absolute right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-50 min-w-[170px] overflow-visible">
+                    <button data-id="${emp.id}" class="absenceBtn w-full flex items-center gap-2 px-3 py-2 text-xs md:text-sm text-red-600 hover:bg-red-50 transition-colors">
+                        <i class="fas fa-calendar-times w-4"></i>Devamsızlık
+                    </button>
+                    <button data-id="${emp.id}" class="toggleWorkBtn w-full flex items-center gap-2 px-3 py-2 text-xs md:text-sm ${emp.isStopped ? 'text-green-600 hover:bg-green-50' : 'text-yellow-600 hover:bg-yellow-50'} transition-colors">
+                        <i class="fas ${emp.isStopped ? 'fa-play' : 'fa-pause'} w-4"></i>
+                        <span>${emp.isStopped ? 'Devam Ettir' : 'İşi Durdur'}</span>
+                        ${!emp.isStopped ? `<span class="ml-auto group relative inline-block">
+                            <i class="fas fa-exclamation-circle text-yellow-400 cursor-help"></i>
+                            <div class="pointer-events-none absolute right-0 bottom-full mb-2 w-56 bg-gray-900 text-white text-[11px] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity z-[999] leading-relaxed shadow-2xl" style="white-space:normal;">
+                                ⚠️ <strong>Dikkat:</strong> İşi durdurduğunuzda, siz tekrar <em>"Devam Ettir"</em> butonuna basana kadar bu işçinin borç ve hak ediş hesaplaması durur.
+                            </div>
+                        </span>` : ''}
+                    </button>
+                    <button data-id="${emp.id}" class="paymentBtn w-full flex items-center gap-2 px-3 py-2 text-xs md:text-sm text-green-600 hover:bg-green-50 transition-colors">
+                        <i class="fas fa-money-check-alt w-4"></i>Ödeme
+                    </button>
+                    <button data-id="${emp.id}" class="historyBtn w-full flex items-center gap-2 px-3 py-2 text-xs md:text-sm text-blue-600 hover:bg-blue-50 transition-colors">
+                        <i class="fas fa-history w-4"></i>Geçmiş
+                    </button>
+                    <div class="border-t border-gray-100"></div>
+                    <button data-id="${emp.id}" class="terminateBtn w-full flex items-center gap-2 px-3 py-2 text-xs md:text-sm text-orange-600 hover:bg-orange-50 transition-colors">
+                        <i class="fas fa-door-open w-4"></i>İşten Çıkar
+                    </button>
+                </div>
+            `;
+
+            const statusChip = emp.isStopped
+                ? `<span class="lw-chip lw-chip-amber"><i class="fas fa-pause-circle"></i>İş Durduruldu</span>`
+                : '';
+
             return `
-            <div class="bg-white rounded-xl shadow-lg p-4 md:p-6 hover:shadow-xl transition-shadow">
-                <div class="flex items-center justify-between mb-3 md:mb-4">
-                    <div class="flex items-center min-w-0">
-                        <div class="bg-blue-100 p-0.5 md:p-1 rounded-full mr-2 md:mr-4 shrink-0">
-                            ${emp.photo ? `<img src="${emp.photo}" alt="${emp.name}" class="w-10 h-10 md:w-14 md:h-14 rounded-full object-cover">` : `<div class="w-10 h-10 md:w-14 md:h-14 rounded-full flex items-center justify-center"><i class="fas fa-user text-blue-500 text-lg md:text-xl"></i></div>`}
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="font-bold text-gray-800 text-base md:text-lg truncate">${emp.name}</h3>
-                            ${emp.phone ? `<p class="text-gray-500 text-xs md:text-sm">${emp.phone}</p>` : ''}
-                            <div class="flex items-center mt-1 text-[10px] md:text-xs text-gray-400">
-                                <i class="fas fa-calendar-alt mr-1"></i>
-                                <span class="truncate">İşe Başlama: ${startDateStr}</span>
-                            </div>
+            <div class="lw-tile p-4 md:p-5">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-3 md:gap-x-5">
+                    <div class="lw-av">
+                        ${emp.photo ? `<img src="${emp.photo}" alt="${emp.name}">` : `<i class="fas fa-user"></i>`}
+                    </div>
+                    <div class="min-w-0 flex-1" style="flex-basis:170px">
+                        <p class="lw-big text-base md:text-lg">${emp.name}</p>
+                        <p class="lw-sub2 mt-0.5 truncate">${emp.salaryType === 'weekly' ? 'Haftalık' : emp.salaryType === 'monthly' ? 'Aylık' : 'Günlük'} ${emp.phone ? `· ${emp.phone}` : ''} · ${startDateStr}</p>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                            <span class="lw-chip lw-chip-volt"><i class="fas fa-clock"></i>${totalWorkDays} iş günü</span>
+                            ${statusChip}
                         </div>
                     </div>
-                    <div class="text-right shrink-0 ml-2">
-                        <p class="text-base md:text-lg font-bold text-gray-800">${emp.salaryAmount.toLocaleString('tr-TR')} TL</p>
-                        <p class="text-xs md:text-sm text-gray-500">${emp.salaryType === 'weekly' ? 'Haftalık' : emp.salaryType === 'monthly' ? 'Aylık' : 'Günlük'}</p>
-                    </div>
-                </div>
-                
-                <div class="bg-blue-50 rounded-lg p-2 md:p-3 mb-3 md:mb-4">
-                    <div class="flex items-center">
-                        <i class="fas fa-clock text-blue-500 mr-2 text-xs md:text-sm"></i>
-                        <span class="text-xs md:text-sm text-blue-700 font-medium">${totalWorkDays} iş günü çalışıyor</span>
-                    </div>
-                </div>
-                
-                ${emp.isStopped ? `
-                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-2 md:p-3 mb-3 md:mb-4">
-                    <div class="flex items-center">
-                        <i class="fas fa-pause-circle text-yellow-500 mr-2 text-xs md:text-sm"></i>
-                        <span class="text-xs md:text-sm text-yellow-700 font-medium">İş Durduruldu - Borç/Hak Ediş Hesaplanmıyor</span>
-                    </div>
-                </div>
-                ` : ''}
-                
-                <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <!-- Borç Kutusu -->
-                        <div class="flex items-center gap-1 md:gap-3 bg-gradient-to-br from-blue-50 to-white border border-blue-200 shadow-sm rounded-xl p-1.5 md:p-3 hover:shadow-md transition-shadow" style="min-width:100px">
-                            <div class="bg-blue-500 text-white p-1 md:p-2.5 rounded-lg shadow-sm shrink-0">
-                                <i class="fas fa-wallet text-[10px] md:text-sm"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-[8px] md:text-[10px] text-blue-600 uppercase font-bold tracking-wider whitespace-nowrap">Borç</p>
-                                <p class="text-[10px] md:text-sm font-bold text-gray-800 whitespace-nowrap">${formattedDebt} TL</p>
-                            </div>
+                    <div class="lw-emp-vals">
+                        <div class="lw-kvl">
+                            <p class="lw-kvl-lb">Maaş</p>
+                            <p class="lw-kvl-v">${emp.salaryAmount.toLocaleString('tr-TR')} TL</p>
                         </div>
-                        
-                        <!-- Kazanç Kutusu -->
-                        <div class="flex items-center gap-1 md:gap-3 bg-gradient-to-br ${isClosedDay ? 'from-indigo-50 to-white' : 'from-gray-50 to-white'} border ${borderColor} shadow-sm rounded-xl p-1.5 md:p-3 hover:shadow-md transition-shadow" style="min-width:100px">
-                            <div class="${iconBgColor} text-white p-1 md:p-2.5 rounded-lg shadow-sm shrink-0">
-                                <i class="fas ${iconClass} text-[10px] md:text-sm"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-[8px] md:text-[10px] ${textColor} uppercase font-bold tracking-wider whitespace-nowrap">${titleText}</p>
-                                <p class="text-[10px] md:text-sm font-bold text-gray-800 whitespace-nowrap">${amountText}</p>
-                            </div>
+                        <div class="lw-kvl">
+                            <p class="lw-kvl-lb">Borç</p>
+                            <p class="lw-kvl-v" style="color:${debtValue > 0 ? 'var(--lw-red)' : 'var(--lw-text)'}">${formattedDebt} TL</p>
+                        </div>
+                        <div class="lw-kvl">
+                            <p class="lw-kvl-lb" style="color:${textColor === 'text-gray-500' ? 'var(--lw-faint)' : ''}">${titleText}</p>
+                            <p class="lw-kvl-v" style="color:${isClosedDay ? 'var(--lw-purple)' : emp.isStopped ? 'var(--lw-faint)' : isTodayAbsent ? 'var(--lw-red)' : isPending ? 'var(--lw-amber)' : 'var(--lw-volt)'}">${amountText}</p>
                         </div>
                     </div>
-                    <!-- Mobil butonlar -->
-                    <div class="flex items-center gap-1 md:hidden">
-                        <button data-id="${emp.id}" class="editBtn bg-blue-500 text-white px-2 py-1.5 rounded-lg hover:bg-blue-600 transition-colors text-[10px]">
-                            <i class="fas fa-edit mr-0.5"></i>Düzenle
-                        </button>
-                        <button data-id="${emp.id}" class="detailsBtn bg-purple-500 text-white px-2 py-1.5 rounded-lg hover:bg-purple-600 transition-colors text-[10px]">
-                            <i class="fas fa-info-circle mr-0.5"></i>Detay
-                        </button>
-                        <!-- İşlemler Dropdown -->
-                        <div class="relative">
-                            <button data-id="${emp.id}" class="actionsMenuBtn bg-gray-700 text-white px-2 py-1.5 rounded-lg hover:bg-gray-800 transition-colors text-[10px] flex items-center gap-0.5">
-                                <i class="fas fa-ellipsis-v mr-0.5"></i>
-                                <span>Diğer İşlemler</span>
-                            </button>
-                            <div class="actionsDropdown hidden absolute right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-50 min-w-[150px] overflow-visible">
-                                <button data-id="${emp.id}" class="absenceBtn w-full flex items-center gap-2 px-3 py-2 text-xs text-red-600 hover:bg-red-50 transition-colors">
-                                    <i class="fas fa-calendar-times w-4"></i>Devamsızlık
-                                </button>
-                                <button data-id="${emp.id}" class="toggleWorkBtn w-full flex items-center gap-2 px-3 py-2 text-xs ${emp.isStopped ? 'text-green-600 hover:bg-green-50' : 'text-yellow-600 hover:bg-yellow-50'} transition-colors">
-                                    <i class="fas ${emp.isStopped ? 'fa-play' : 'fa-pause'} w-4"></i>
-                                    <span>${emp.isStopped ? 'Devam Ettir' : 'İşi Durdur'}</span>
-                                    ${!emp.isStopped ? `<span class="ml-auto group relative inline-block">
-                                        <i class="fas fa-exclamation-circle text-yellow-400 cursor-help"></i>
-                                        <div class="pointer-events-none absolute right-0 bottom-full mb-2 w-56 bg-gray-900 text-white text-[11px] rounded-xl px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity z-[999] leading-relaxed shadow-2xl" style="white-space:normal;">
-                                            ⚠️ <strong>Dikkat:</strong> İşi durdurduğunuzda, siz tekrar <em>"Devam Ettir"</em> butonuna basana kadar bu işçinin borç ve hak ediş hesaplaması durur.
-                                        </div>
-                                    </span>` : ''}
-                                </button>
-                                <button data-id="${emp.id}" class="paymentBtn w-full flex items-center gap-2 px-3 py-2 text-xs text-green-600 hover:bg-green-50 transition-colors">
-                                    <i class="fas fa-money-check-alt w-4"></i>Ödeme
-                                </button>
-                                <button data-id="${emp.id}" class="historyBtn w-full flex items-center gap-2 px-3 py-2 text-xs text-blue-600 hover:bg-blue-50 transition-colors">
-                                    <i class="fas fa-history w-4"></i>Geçmiş
-                                </button>
-                                <div class="border-t border-gray-100"></div>
-                                <button data-id="${emp.id}" class="terminateBtn w-full flex items-center gap-2 px-3 py-2 text-xs text-orange-600 hover:bg-orange-50 transition-colors">
-                                    <i class="fas fa-door-open w-4"></i>İşten Çıkar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Masaüstü butonlar -->
-                    <div class="hidden md:flex flex-wrap items-center gap-2">
-                        <button data-id="${emp.id}" class="editBtn bg-blue-500 text-white px-3 py-2 rounded-lg hover:bg-blue-600 transition-colors text-sm">
+                    <div class="flex items-center gap-1.5 ml-auto">
+                        <button data-id="${emp.id}" class="editBtn bg-blue-500 text-white px-2.5 md:px-3 py-1.5 md:py-2 rounded-lg hover:bg-blue-600 transition-colors text-xs md:text-sm font-medium">
                             <i class="fas fa-edit mr-1"></i>Düzenle
                         </button>
-                        <button data-id="${emp.id}" class="detailsBtn bg-purple-500 text-white px-3 py-2 rounded-lg hover:bg-purple-600 transition-colors text-sm">
+                        <button data-id="${emp.id}" class="detailsBtn bg-gray-700 text-white px-2.5 md:px-3 py-1.5 md:py-2 rounded-lg hover:bg-gray-600 transition-colors text-xs md:text-sm font-medium">
                             <i class="fas fa-info-circle mr-1"></i>Detay
                         </button>
                         <div class="relative">
-                            <button data-id="${emp.id}" class="actionsMenuBtn bg-gray-700 text-white px-3 py-2 rounded-lg hover:bg-gray-800 transition-colors text-sm flex items-center gap-1">
+                            <button data-id="${emp.id}" class="actionsMenuBtn bg-gray-700 text-white px-2.5 md:px-3 py-1.5 md:py-2 rounded-lg hover:bg-gray-600 transition-colors text-xs md:text-sm font-medium">
                                 <i class="fas fa-ellipsis-v"></i>
-                                <span>Diğer İşlemler</span>
                             </button>
-                            <div class="actionsDropdown hidden absolute right-0 bottom-full mb-1 bg-white border border-gray-200 rounded-xl shadow-2xl z-50 min-w-[170px] overflow-visible">
-                                <button data-id="${emp.id}" class="absenceBtn w-full flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">
-                                    <i class="fas fa-calendar-times w-4"></i>Devamsızlık
-                                </button>
-                                <button data-id="${emp.id}" class="toggleWorkBtn w-full flex items-center gap-2 px-3 py-2 text-sm ${emp.isStopped ? 'text-green-600 hover:bg-green-50' : 'text-yellow-600 hover:bg-yellow-50'} transition-colors">
-                                    <i class="fas ${emp.isStopped ? 'fa-play' : 'fa-pause'} w-4"></i>
-                                    <span>${emp.isStopped ? 'Devam Ettir' : 'İşi Durdur'}</span>
-                                </button>
-                                <button data-id="${emp.id}" class="paymentBtn w-full flex items-center gap-2 px-3 py-2 text-sm text-green-600 hover:bg-green-50 transition-colors">
-                                    <i class="fas fa-money-check-alt w-4"></i>Ödeme
-                                </button>
-                                <button data-id="${emp.id}" class="historyBtn w-full flex items-center gap-2 px-3 py-2 text-sm text-blue-600 hover:bg-blue-50 transition-colors">
-                                    <i class="fas fa-history w-4"></i>Geçmiş
-                                </button>
-                                <div class="border-t border-gray-100"></div>
-                                <button data-id="${emp.id}" class="terminateBtn w-full flex items-center gap-2 px-3 py-2 text-sm text-orange-600 hover:bg-orange-50 transition-colors">
-                                    <i class="fas fa-door-open w-4"></i>İşten Çıkar
-                                </button>
-                            </div>
+                            ${actionsDropdownHTML}
                         </div>
                     </div>
                 </div>
@@ -1889,55 +1717,32 @@ class LuxWage {
         }).join('');
         
         employeesSection.innerHTML = `
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-4 mb-4">
-                <div class="w-full bg-white rounded-xl shadow-lg p-3 md:p-5 border-l-4 border-emerald-500 md:flex-1 min-w-0">
-                    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-gray-200 gap-y-3 md:gap-y-0">
-                        <div class="flex items-center justify-between gap-2 px-2 md:px-4 first:pl-0">
-                            <div class="min-w-0">
-                                <p class="text-[10px] md:text-xs text-gray-500 uppercase font-semibold tracking-wide truncate">Toplam Çalışan</p>
-                                <p class="text-lg md:text-2xl font-bold text-gray-800">${activeEmployees.length}</p>
-                            </div>
-                            <div class="bg-emerald-100 p-1.5 md:p-2 rounded-full shrink-0">
-                                <i class="fas fa-users text-emerald-500 text-sm md:text-xl"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 px-2 md:px-4">
-                            <div class="min-w-0">
-                                <p class="text-[10px] md:text-xs text-gray-500 uppercase font-semibold tracking-wide truncate">Aktif Çalışan</p>
-                                <p class="text-base md:text-xl font-bold text-emerald-600">${activeWorkingEmployees}</p>
-                            </div>
-                            <div class="bg-emerald-50 p-1.5 md:p-2 rounded-full shrink-0">
-                                <i class="fas fa-user-check text-emerald-500 text-sm md:text-lg"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 px-2 md:px-4">
-                            <div class="min-w-0">
-                                <p class="text-[10px] md:text-xs text-gray-500 uppercase font-semibold tracking-wide truncate">Toplam Borç</p>
-                                <p class="text-base md:text-xl font-bold text-red-600 truncate">${formattedTotalDebt} TL</p>
-                            </div>
-                            <div class="bg-red-100 p-1.5 md:p-2 rounded-full shrink-0">
-                                <i class="fas fa-wallet text-red-500 text-sm md:text-lg"></i>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 px-2 md:px-4">
-                            <div class="min-w-0">
-                                <p class="text-[10px] md:text-xs text-gray-500 uppercase font-semibold tracking-wide truncate">Toplam Maaş</p>
-                                <p class="text-base md:text-xl font-bold text-blue-600 truncate">${formattedTotalSalary} TL</p>
-                            </div>
-                            <div class="bg-blue-100 p-1.5 md:p-2 rounded-full shrink-0">
-                                <i class="fas fa-coins text-blue-500 text-sm md:text-lg"></i>
-                            </div>
-                        </div>
+            <div class="flex flex-col lg:flex-row gap-3 mb-4">
+                <div class="grid grid-cols-4 gap-3 flex-1">
+                    <div class="lw-tile lw-tile-hero col-span-4 sm:col-span-2 p-4">
+                        <span class="lw-corner">GÜNCEL</span>
+                        <p class="lw-eyebrow">Toplam Borç</p>
+                        <p class="lw-big text-2xl md:text-3xl mt-1.5">${formattedTotalDebt} <em>TL</em></p>
+                    </div>
+                    <div class="lw-tile col-span-2 sm:col-span-1 p-4">
+                        <span class="lw-corner"><i class="fas fa-users"></i></span>
+                        <p class="lw-eyebrow">Çalışan</p>
+                        <p class="lw-big text-2xl md:text-3xl mt-1.5">${activeEmployees.length}</p>
+                        <p class="lw-sub2 mt-1">${activeWorkingEmployees} aktif</p>
+                    </div>
+                    <div class="lw-tile col-span-2 sm:col-span-1 p-4">
+                        <span class="lw-corner"><i class="fas fa-coins"></i></span>
+                        <p class="lw-eyebrow">Toplam Maaş</p>
+                        <p class="lw-big text-2xl md:text-3xl mt-1.5">${formattedTotalSalary} <em>TL</em></p>
+                        <p class="lw-sub2 mt-1">dönem başına</p>
                     </div>
                 </div>
-                <div class="w-full md:w-auto">
-                    <button id="addEmployeeBtn" class="w-full md:w-auto bg-emerald-500 text-white px-3 py-2 md:px-6 md:py-3 rounded-lg hover:bg-emerald-600 transition-colors text-xs md:text-base flex items-center justify-center md:justify-start gap-2">
-                        <i class="fas fa-user-plus"></i>
-                        <span>Yeni İşçi Ekle</span>
-                    </button>
-                </div>
+                <button id="addEmployeeBtn" class="bg-emerald-500 text-white px-5 py-3 rounded-xl hover:bg-emerald-600 transition-colors font-semibold text-sm md:text-base flex items-center justify-center gap-2 shrink-0 lg:self-stretch lg:w-44">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Yeni İşçi Ekle</span>
+                </button>
             </div>
-            <div class="grid gap-3 md:gap-4">
+            <div class="grid gap-3">
                 ${employeesHTML}
             </div>
         `;
@@ -1966,52 +1771,42 @@ class LuxWage {
             const departureDate = emp.departureDate ? new Date(emp.departureDate) : null;
             const departureDateStr = departureDate ? departureDate.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Belirtilmemiş';
             const fixedDebt = this.calculateCurrentDebt(emp);
-            
+
             return `
-            <div class="bg-white rounded-xl shadow-lg p-3 md:p-6 hover:shadow-xl transition-shadow border-l-4 border-gray-400">
-                <div class="flex items-center justify-between mb-2 md:mb-4">
-                    <div class="flex items-center min-w-0">
-                        <div class="bg-gray-100 p-1.5 md:p-3 rounded-full mr-2 md:mr-4 shrink-0">
-                            <i class="fas fa-user-slash text-gray-500 text-base md:text-xl"></i>
+            <div class="lw-tile p-4">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-3 md:gap-x-4">
+                    <div class="lw-av lw-av-sm" style="background:var(--lw-surface-3);color:var(--lw-faint)">
+                        <i class="fas fa-user-slash"></i>
+                    </div>
+                    <div class="min-w-0 flex-1" style="flex-basis:160px">
+                        <p class="lw-big text-base">${emp.name}</p>
+                        <p class="lw-sub2 mt-0.5 truncate">${emp.salaryType === 'weekly' ? 'Haftalık' : emp.salaryType === 'monthly' ? 'Aylık' : 'Günlük'} ${emp.phone ? `· ${emp.phone}` : ''} · Ayrılma: ${departureDateStr}</p>
+                    </div>
+                    <div class="lw-emp-vals">
+                        <div class="lw-kvl">
+                            <p class="lw-kvl-lb">Maaş</p>
+                            <p class="lw-kvl-v">${emp.salaryAmount.toLocaleString('tr-TR')} TL</p>
                         </div>
-                        <div class="min-w-0">
-                            <h3 class="font-bold text-gray-800 text-sm md:text-base truncate">${emp.name}</h3>
-                            <p class="text-gray-500 text-[10px] md:text-sm truncate">${emp.phone}</p>
-                            <div class="flex items-center mt-1 text-[10px] md:text-xs text-gray-400">
-                                <i class="fas fa-calendar-times mr-1"></i>
-                                <span class="truncate">Ayrılma: ${departureDateStr}</span>
-                            </div>
+                        <div class="lw-kvl">
+                            <p class="lw-kvl-lb">Kalan Borç</p>
+                            <p class="lw-kvl-v" style="color:${fixedDebt > 0 ? 'var(--lw-red)' : 'var(--lw-text)'}">${fixedDebt.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL</p>
                         </div>
                     </div>
-                    <div class="text-right shrink-0 ml-1">
-                        <p class="text-sm md:text-lg font-bold text-gray-800">${emp.salaryAmount.toLocaleString('tr-TR')} TL</p>
-                        <p class="text-[10px] md:text-sm text-gray-500">${emp.salaryType === 'weekly' ? 'Haft.' : emp.salaryType === 'monthly' ? 'Ayl.' : 'Günl.'}</p>
+                    <div class="flex items-center gap-1.5 ml-auto">
+                        <button data-id="${emp.id}" class="showPastHistoryBtn bg-blue-500 text-white px-2.5 md:px-3 py-1.5 md:py-2 rounded-lg hover:bg-blue-600 transition-colors text-xs md:text-sm font-medium">
+                            <i class="fas fa-history mr-1"></i>Geçmiş
+                        </button>
+                        <button data-id="${emp.id}" class="permanentlyDeleteBtn bg-red-500 text-white px-2.5 md:px-3 py-1.5 md:py-2 rounded-lg hover:bg-red-600 transition-colors text-xs md:text-sm font-medium">
+                            <i class="fas fa-trash mr-1"></i>Sil
+                        </button>
                     </div>
-                </div>
-                
-                <div class="bg-gray-50 rounded-lg p-2 md:p-3 mb-2 md:mb-4">
-                    <div class="flex items-center">
-                        <i class="fas fa-coins text-gray-500 mr-1.5 md:mr-2 text-xs md:text-sm"></i>
-                        <span class="text-xs md:text-sm text-gray-700 font-medium truncate">Borç: ${fixedDebt.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL</span>
-                    </div>
-                </div>
-                
-                <div class="flex flex-col gap-1.5 md:gap-2">
-                    <button data-id="${emp.id}" class="showPastHistoryBtn bg-blue-500 text-white px-2 py-1.5 md:px-3 md:py-2 rounded-lg hover:bg-blue-600 transition-colors text-xs md:text-sm">
-                        <i class="fas fa-history mr-1"></i>
-                        Geçmiş
-                    </button>
-                    <button data-id="${emp.id}" class="permanentlyDeleteBtn bg-red-500 text-white px-2 py-1.5 md:px-3 md:py-2 rounded-lg hover:bg-red-600 transition-colors text-xs md:text-sm">
-                        <i class="fas fa-trash mr-1"></i>
-                        Sil
-                    </button>
                 </div>
             </div>
             `;
         }).join('');
-        
+
         pastEmployeesSection.innerHTML = `
-            <div class="grid grid-cols-2 gap-3 md:gap-4">
+            <div class="grid gap-3">
                 ${employeesHTML}
             </div>
         `;
@@ -2120,76 +1915,85 @@ class LuxWage {
         if (!user) return;
         
         accountSection.innerHTML = `
-            <div class="max-w-2xl mx-auto">
-                <div class="bg-white rounded-xl shadow-lg p-8">
-                    <h2 class="text-2xl font-bold text-gray-800 mb-4">
-                        <i class="fas fa-user-cog text-blue-500 mr-2"></i>
-                        Hesabım
-                    </h2>
-                    
-                    <p class="text-gray-600 mb-6">
-                        Hesap bilgilerinizi buradan yönetebilir, ad soyad bilginizi güncelleyebilir ve şifrenizi değiştirebilirsiniz. Bilgileriniz güvenle saklanır ve sizin dışınızda paylaşılmaz.
+            <div class="max-w-2xl mx-auto space-y-4">
+                <div class="lw-tile p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-1">
+                        <div class="lw-av lw-av-sm">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h2 class="lw-big text-xl">Hesap Bilgileri</h2>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-6">
+                        Ad soyad bilginizi güncelleyebilirsiniz. Bilgileriniz güvenle saklanır ve sizin dışınızda paylaşılmaz.
                     </p>
-                    
-                    <form id="accountForm" class="space-y-6">
+
+                    <form id="accountForm" class="space-y-5">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">E-posta Adresi</label>
                             <input type="email" value="${user.email}" disabled class="w-full px-4 py-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-500 cursor-not-allowed">
-                            <p class="text-xs text-gray-500 mt-1">E-posta adresi değiştirilemez</p>
+                            <p class="text-xs text-gray-500 mt-1.5">E-posta adresi değiştirilemez</p>
                         </div>
-                        
+
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-2">İsim Soyisim</label>
                             <input type="text" id="accountName" value="${user.displayName || ''}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                            <p class="text-xs text-gray-500 mt-1">Bu isim uygulama içinde size hitap etmek için kullanılır</p>
+                            <p class="text-xs text-gray-500 mt-1.5">Bu isim uygulama içinde size hitap etmek için kullanılır</p>
                         </div>
-                        
-                        <button type="submit" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition-colors font-semibold">
+
+                        <button type="submit" class="w-full bg-blue-500 text-white py-3 rounded-xl hover:bg-blue-600 transition-colors font-semibold">
                             <i class="fas fa-save mr-2"></i>
                             Bilgileri Güncelle
                         </button>
                     </form>
-                    
-                    <div class="border-t border-gray-200 pt-6 mt-6">
-                        <button id="openPasswordModalBtn" class="w-full bg-gray-600 text-white py-3 rounded-lg hover:bg-gray-700 transition-colors font-semibold">
+                </div>
+
+                <div class="lw-tile p-6 md:p-8">
+                    <div class="flex items-center gap-3 mb-1">
+                        <div class="lw-av lw-av-sm" style="background:var(--lw-surface-3);color:var(--lw-muted)">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h2 class="lw-big text-xl">Güvenlik</h2>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-5">Şifre ve oturum işlemleri.</p>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <button id="openPasswordModalBtn" class="bg-gray-600 text-white py-3 rounded-xl hover:bg-gray-700 transition-colors font-semibold text-sm">
                             <i class="fas fa-key mr-2"></i>
                             Şifreyi Değiştir
                         </button>
-                    </div>
-                    
-                    <div class="border-t border-gray-200 pt-6 mt-6">
-                        <button id="accountLogoutBtn" type="button" class="w-full bg-gray-700 text-white py-3 rounded-lg hover:bg-gray-800 transition-colors font-semibold">
+                        <button id="accountLogoutBtn" type="button" class="bg-gray-700 text-white py-3 rounded-xl hover:bg-gray-800 transition-colors font-semibold text-sm">
                             <i class="fas fa-sign-out-alt mr-2"></i>
                             Hesaptan Çıkış Yap
                         </button>
                     </div>
-                    
-                    <div class="border-t border-red-200 pt-6 mt-6 bg-red-50 rounded-lg p-5 border">
-                        <h3 class="font-semibold text-red-800 mb-3 flex items-center">
-                            <i class="fas fa-exclamation-triangle mr-2"></i>
-                            Tehlikeli Bölge
-                        </h3>
-                        <p class="text-sm text-red-700 mb-4">
-                            Hesabınızı sildiğinizde tüm çalışan verileriniz, ödeme geçmişiniz ve hesap bilgileriniz kalıcı olarak silinir. Bu işlem geri alınamaz.
-                        </p>
-                        <button id="openDeleteAccountModalBtn" class="w-full bg-red-500 text-white py-3 rounded-lg hover:bg-red-600 transition-colors font-semibold">
-                            <i class="fas fa-trash-alt mr-2"></i>
-                            Hesabı Sil
-                        </button>
+                </div>
+
+                <div class="lw-tile p-6 md:p-8" style="border-left:4px solid var(--lw-red)">
+                    <div class="flex items-center gap-3 mb-1">
+                        <div class="lw-av lw-av-sm" style="background:rgba(248,113,113,.14);color:var(--lw-red)">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h2 class="lw-big text-xl" style="color:var(--lw-red)">Tehlikeli Bölge</h2>
                     </div>
-                    
-                    <div class="mt-6 bg-blue-50 rounded-lg p-5 border border-blue-100">
-                        <h3 class="font-semibold text-blue-800 mb-3 flex items-center">
-                            <i class="fas fa-shield-alt mr-2"></i>
-                            Hesap Güvenliği İpuçları
-                        </h3>
-                        <ul class="text-sm text-blue-700 space-y-2 list-disc list-inside">
-                            <li>Şifrenizi düzenli aralıklarla güncelleyin ve kolay tahmin edilebilir şifrelerden kaçının.</li>
-                            <li>Hesabınıza ait e-posta adresinin güncel ve aktif olduğundan emin olun.</li>
-                            <li>Şüpheli bir aktivite fark ederseniz hemen şifrenizi değiştirin.</li>
-                            <li>Ortak veya halka açık bilgisayarlarda oturumunuzu kapatmayı unutmayın.</li>
-                        </ul>
-                    </div>
+                    <p class="text-sm text-gray-500 mb-5">
+                        Hesabınızı sildiğinizde tüm çalışan verileriniz, ödeme geçmişiniz ve hesap bilgileriniz kalıcı olarak silinir. Bu işlem geri alınamaz.
+                    </p>
+                    <button id="openDeleteAccountModalBtn" class="w-full bg-red-500 text-white py-3 rounded-xl hover:bg-red-600 transition-colors font-semibold">
+                        <i class="fas fa-trash-alt mr-2"></i>
+                        Hesabı Sil
+                    </button>
+                </div>
+
+                <div class="lw-tile lw-tile-hero p-5 md:p-6">
+                    <h3 class="lw-eyebrow mb-3 flex items-center" style="color:var(--lw-volt)">
+                        <i class="fas fa-shield-alt mr-2"></i>
+                        Hesap Güvenliği İpuçları
+                    </h3>
+                    <ul class="text-sm lw-sub2 space-y-2 list-disc list-inside" style="color:var(--lw-muted)">
+                        <li>Şifrenizi düzenli aralıklarla güncelleyin ve kolay tahmin edilebilir şifrelerden kaçının.</li>
+                        <li>Hesabınıza ait e-posta adresinin güncel ve aktif olduğundan emin olun.</li>
+                        <li>Şüpheli bir aktivite fark ederseniz hemen şifrenizi değiştirin.</li>
+                        <li>Ortak veya halka açık bilgisayarlarda oturumunuzu kapatmayı unutmayın.</li>
+                    </ul>
                 </div>
             </div>
         `;

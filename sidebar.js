@@ -71,7 +71,7 @@ if (legalSidebar && !isDashboardPage) {
                 <a href="dashboard.html?view=employees" id="employeesPageBtn" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300"><i class="fas fa-users w-5 mr-3"></i>Çalışanlarım</a>
                 <a href="dashboard.html?view=pastEmployees" id="pastEmployeesPageBtn" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300"><i class="fas fa-archive w-5 mr-3"></i>Geçmiş Çalışanlar</a>
                 <a href="dashboard.html?view=account" id="accountPageBtn" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300"><i class="fas fa-user-cog w-5 mr-3"></i>Hesabım</a>
-                <a href="dashboard.html?view=studio" id="studioPageBtn" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300"><i class="fas fa-star w-5 mr-3"></i>Lux Studio</a>
+                <a href="dashboard.html?view=studio" id="studioPageBtn" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300"><i class="fas fa-star w-5 mr-3"></i>Ned Studio</a>
             </nav>
             <div class="border-t border-blue-700 pt-4 mt-auto">
                 <h4 class="text-xs font-semibold text-blue-300 uppercase tracking-wider mb-3">Yasal Bilgiler</h4>
@@ -133,7 +133,7 @@ if (legalSidebar && !isDashboardPage) {
         primaryNavigation.insertAdjacentHTML('beforeend', `
             <a href="dashboard.html?view=studio" id="studioPageBtn" class="nav-item flex items-center px-4 py-3 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300">
                 <i class="fas fa-star w-5 mr-3"></i>
-                Lux Studio
+                Ned Studio
             </a>
         `);
     }
